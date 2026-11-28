@@ -1,0 +1,9 @@
+Feature,Importance
+signal_to_noise,0.30084865600228716
+planet_radius_earth,0.25367470440313916
+orbital_period_days,0.11316275228989016
+insolation_earth,0.08774059007280481
+equilibrium_temp_k,0.08613609109600283
+star_temp_k,0.06109841222206365
+star_radius_solar,0.055737843476568585
+star_magnitude,0.041600950437243656
