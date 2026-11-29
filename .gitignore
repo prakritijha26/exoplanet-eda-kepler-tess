@@ -1,4 +1,4 @@
-﻿# Raw catalogue data
+# Raw catalogue data
 data/*.csv
 
 # Python cache
@@ -8,6 +8,12 @@ __pycache__/
 # Virtual environments
 .venv/
 venv/
+
+# Environment variables and secrets
+.env
+
+# macOS files
+.DS_Store
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
