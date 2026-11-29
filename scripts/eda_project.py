@@ -1,5 +1,9 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
+
+EDA_FIGURE_DIR = Path("reports/eda_figures")
+EDA_FIGURE_DIR.mkdir(parents=True, exist_ok=True)
 
 print("=== LOADING DATA ===")
 
@@ -231,6 +235,8 @@ def find_outliers(df, dataset_name):
         "star_radius_solar"
     ]
 
+    outlier_counts = []
+
     for column in columns:
         Q1 = df[column].quantile(0.25)
         Q3 = df[column].quantile(0.75)
@@ -245,14 +251,45 @@ def find_outliers(df, dataset_name):
             (df[column] > upper_bound)
         ]
 
+        outlier_counts.append(len(outliers))
+
         print(f"\n{column}")
         print("  Lower bound:", round(lower_bound, 2))
         print("  Upper bound:", round(upper_bound, 2))
         print("  Outliers:", len(outliers))
 
+    return columns, outlier_counts
 
-find_outliers(kepler_final, "KEPLER")
-find_outliers(tess_final, "TESS")
+
+kepler_columns, kepler_outliers = find_outliers(kepler_final, "KEPLER")
+tess_columns, tess_outliers = find_outliers(tess_final, "TESS")
+
+positions = list(range(len(kepler_columns)))
+bar_width = 0.35
+
+plt.figure(figsize=(11, 6))
+plt.bar(
+    [x - bar_width / 2 for x in positions],
+    kepler_outliers,
+    width=bar_width,
+    label="Kepler"
+)
+plt.bar(
+    [x + bar_width / 2 for x in positions],
+    tess_outliers,
+    width=bar_width,
+    label="TESS"
+)
+
+plt.xticks(positions, kepler_columns, rotation=25, ha="right")
+plt.xlabel("Feature")
+plt.ylabel("Number of IQR Outliers")
+plt.title("IQR Outlier Comparison: Kepler vs TESS")
+plt.legend()
+plt.tight_layout()
+plt.savefig(EDA_FIGURE_DIR / "06_iqr_outlier_comparison.png", dpi=300, bbox_inches="tight")
+plt.show()
+plt.close()
 
 # =========================
 # BASIC ANALYSIS
@@ -300,7 +337,9 @@ plt.ylabel("Number of Objects")
 plt.title("Kepler: Planet Radius Distribution")
 
 plt.tight_layout()
+plt.savefig(EDA_FIGURE_DIR / "01_planet_radius_distribution.png", dpi=300, bbox_inches="tight")
 plt.show()
+plt.close()
 
 
 # =========================
@@ -319,7 +358,9 @@ plt.ylabel("Number of Objects")
 plt.title("Kepler: Orbital Period Distribution")
 
 plt.tight_layout()
+plt.savefig(EDA_FIGURE_DIR / "02_orbital_period_distribution.png", dpi=300, bbox_inches="tight")
 plt.show()
+plt.close()
 
 
 # =========================
@@ -339,7 +380,9 @@ plt.ylabel("Planet Radius (Earth radii)")
 plt.title("Kepler: Planet Radius vs Orbital Period")
 
 plt.tight_layout()
+plt.savefig(EDA_FIGURE_DIR / "03_radius_vs_orbital_period.png", dpi=300, bbox_inches="tight")
 plt.show()
+plt.close()
 
 
 # =========================
@@ -359,7 +402,9 @@ plt.ylabel("Planet Equilibrium Temperature (K)")
 plt.title("Stellar Temperature vs Planet Temperature")
 
 plt.tight_layout()
+plt.savefig(EDA_FIGURE_DIR / "04_stellar_vs_planet_temperature.png", dpi=300, bbox_inches="tight")
 plt.show()
+plt.close()
 
 
 # =========================
@@ -379,7 +424,9 @@ plt.ylabel("Equilibrium Temperature (K)")
 plt.title("Insolation vs Planet Temperature")
 
 plt.tight_layout()
+plt.savefig(EDA_FIGURE_DIR / "05_insolation_vs_temperature.png", dpi=300, bbox_inches="tight")
 plt.show()
+plt.close()
 
 
 print("\n==============================")
