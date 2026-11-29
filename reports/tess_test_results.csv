@@ -1,0 +1,2 @@
+Model,Test Accuracy,Test Macro Precision,Test Macro Recall,Test Macro F1,Test Weighted F1
+Random Forest,0.7951020408163265,0.706057655775076,0.7420984455958549,0.7194901330044183,0.8033052194940336

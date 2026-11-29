@@ -1,0 +1,13 @@
+﻿# Raw catalogue data
+data/*.csv
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
