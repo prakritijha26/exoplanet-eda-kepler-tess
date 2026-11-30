@@ -1,125 +1,212 @@
 # Exoplanet Classification and Exploratory Data Analysis
 
-## Multi-Mission Analysis of NASA Kepler and TESS Data
+## A Multi-Mission Study Using NASA Kepler and TESS Catalogue Data
 
-An independent data science project exploring exoplanet catalogue data from NASA's Kepler and Transiting Exoplanet Survey Satellite (TESS) missions through exploratory data analysis, preprocessing, and supervised machine learning.
+An independent data science project investigating exoplanet catalogue observations through exploratory data analysis, data preprocessing, and supervised machine learning.
 
-## Project Overview
+**Technologies:** Python · Pandas · NumPy · Scikit-learn · Matplotlib
 
-This project investigates the classification of exoplanet observations using publicly available Kepler and TESS catalogue data. It examines selected planetary and stellar parameters, compares classification models, and evaluates their performance using held-out test sets and cross-validation.
+**Repository:** [GitHub](https://github.com/prakritijha26/exoplanet-eda-kepler-tess)
 
-## Objectives
+---
+
+## 1. Project Overview
+
+This project explores selected planetary and stellar parameters from NASA's Kepler and Transiting Exoplanet Survey Satellite (TESS) catalogues.
+
+The study combines exploratory data analysis with supervised machine learning to investigate catalogue disposition labels, compare classification models, and examine the influence of selected features on model performance.
+
+The two missions are evaluated as separate classification tasks because their target definitions, class structures, and feature sets differ.
+
+## 2. Objectives
 
 - Explore and analyse Kepler and TESS catalogue datasets.
-- Perform data cleaning and preprocessing.
-- Investigate patterns, distributions, and relationships among selected features.
-- Compare supervised machine learning classification models.
-- Evaluate model performance using accuracy, macro F1-score, and weighted F1-score.
-- Examine feature importance and the effect of removing the Kepler signal-to-noise feature.
+- Examine distributions, relationships, and potential outliers in planetary and stellar measurements.
+- Perform data preprocessing for machine learning.
+- Compare supervised classification algorithms.
+- Evaluate models using held-out test data and five-fold cross-validation.
+- Investigate feature importance and the effect of removing Kepler's signal-to-noise ratio feature.
 
-## Technologies
+## 3. Datasets
 
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
+The project uses publicly available catalogue data from the NASA Exoplanet Archive:
 
-## Machine Learning Models
+- **Kepler Objects of Interest (Cumulative):** Three disposition classes — CONFIRMED, CANDIDATE, and FALSE POSITIVE.
+- **TESS Objects of Interest (TOI):** Binary classification using PC and FP labels.
 
-**Kepler**
+The evaluation used the following catalogue snapshots:
+
+- `cumulative_2026.09.22_21.11.48.csv`
+- `TOI_2026.09.22_21.16.16.csv`
+
+The raw catalogue files are excluded from version control.
+
+## 4. Exploratory Data Analysis
+
+Six visualisations were generated to investigate:
+
+1. Planet-radius distribution.
+2. Orbital-period distribution.
+3. Planet radius versus orbital period.
+4. Stellar temperature versus planetary equilibrium temperature.
+5. Insolation versus equilibrium temperature.
+6. IQR-based outlier counts across selected measurements.
+
+The plots are available in `reports/eda_figures/`.
+
+## 5. Machine Learning Methodology
+
+### Kepler
+
+Three classification algorithms were evaluated:
+
 - Logistic Regression
 - Decision Tree
 - Random Forest
 
-**TESS**
-- Random Forest
+### TESS
 
-## Evaluation Results
+A Random Forest classifier was evaluated for the binary PC/FP task.
 
-Results from the revised evaluation pipeline:
+### Evaluation
 
-| Dataset | Model | Test Accuracy | Test Macro F1 |
+The modelling pipeline includes preprocessing, stratified train-test splitting, held-out evaluation, and five-fold stratified cross-validation.
+
+Performance is reported using accuracy, macro F1-score, and weighted F1-score.
+
+## 6. Experimental Results
+
+### Held-out test performance
+
+| Dataset | Model | Accuracy | Macro F1 |
 |---|---|---:|---:|
 | Kepler | Logistic Regression | 58.55% | 0.5555 |
 | Kepler | Decision Tree | 69.99% | 0.6899 |
 | Kepler | Random Forest | 74.28% | 0.7289 |
 | TESS | Random Forest | 79.51% | 0.7195 |
 
-### Cross-validation
+### Five-fold cross-validation
 
-| Dataset | Model | Mean CV Accuracy | Mean CV Macro F1 |
+| Dataset | Model | Mean Accuracy | Mean Macro F1 |
 |---|---|---:|---:|
 | Kepler | Random Forest | 72.41% | 0.7076 |
 | TESS | Random Forest | 78.98% | 0.7146 |
 
-### Additional Analysis
+### Additional analysis
 
-- Confusion matrices for the evaluated models.
-- Feature importance analysis for Kepler and TESS.
-- Five-fold stratified cross-validation.
+- Confusion matrix analysis for classification errors.
+- Feature importance analysis for both mission-specific models.
 - Kepler signal-to-noise ratio ablation:
-  - All features: 74.28% accuracy, 0.7289 macro F1.
-  - Without signal-to-noise ratio: 69.94% accuracy, 0.6711 macro F1.
+  - All features: 74.28% accuracy and 0.7289 macro F1.
+  - Without signal-to-noise ratio: 69.94% accuracy and 0.6711 macro F1.
 
-The Kepler classification task uses three catalogue disposition classes: CONFIRMED, CANDIDATE, and FALSE POSITIVE. The TESS evaluation uses two classes: PC and FP. These are different classification tasks, so their accuracy scores should not be interpreted as a direct comparison of model performance across missions.
+The ablation result indicates model sensitivity to signal-to-noise ratio; it does not independently establish data leakage or explain the underlying reason for the model's reliance on that feature.
 
-## Repository Structure
+## 7. Repository Structure
 
 ```text
 exoplanet-eda-kepler-tess/
-├── data/                  # Locally downloaded catalogue CSV files
-├── docs/
-│   └── Exoplanet_EDA_Full_Report.pdf
-├── reports/               # Evaluation metrics, CSVs, and plots
-├── scripts/
-│   ├── eda_project.py
-│   └── evaluation.py
-├── .gitignore
-└── README.md
+|
+|-- data/
+|   |-- (raw catalogue CSV files, downloaded locally)
+|
+|-- docs/
+|   |-- Exoplanet_EDA_Full_Report.pdf
+|   |-- Exoplanet_EDA_Full_Report_FINAL.pdf
+|
+|-- reports/
+|   |-- eda_figures/
+|   |-- kepler_cv_results.csv
+|   |-- kepler_feature_importance.csv
+|   |-- kepler_test_results.csv
+|   |-- tess_cv_results.csv
+|   |-- tess_feature_importance.csv
+|   |-- tess_test_results.csv
+|   |-- updated_cv_accuracy.png
+|   |-- (additional evaluation plots and result files)
+|
+|-- scripts/
+|   |-- eda_project.py
+|   |-- evaluation.py
+|   |-- update_report.py
+|
+|-- .gitignore
+|-- requirements.txt
+|-- README.md
 ```
 
-Raw catalogue CSV files are excluded from version control. The `data/` directory is created locally when reproducing the evaluation.
+## 8. Reproducibility
 
-## Reproducibility
+### Environment
 
-Python 3.13.15 was used during development.
+Development environment: Python 3.13.15.
 
-Install the required packages:
+Install the pinned dependencies:
 
 ```bash
-pip install pandas numpy scikit-learn matplotlib
+pip install -r requirements.txt
 ```
 
-### Dataset Setup
+### Dataset setup
 
-Download the following catalogues from the official [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/docs/data.html):
+Download the Kepler Cumulative and TESS Objects of Interest catalogues from the [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/).
 
-- Kepler Objects of Interest (Cumulative)
-- TESS Objects of Interest (TOI)
+Create a `data/` directory in the repository root and place the downloaded CSV files there using the exact filenames listed in Section 3.
 
-Create a `data/` directory in the repository root and place the downloaded CSV files there using these exact filenames:
+### Run the analysis
 
-- `cumulative_2026.09.22_21.11.48.csv`
-- `TOI_2026.09.22_21.16.16.csv`
+From the repository root:
 
-The evaluation script expects these exact filenames and paths.
+Run exploratory data analysis:
 
-**Note:** NASA catalogue data are periodically updated. Results may differ when newer catalogue snapshots are downloaded. The reported results were generated using the dated snapshots listed above.
+```bash
+python scripts/eda_project.py
+```
 
-### Run the Evaluation
-
-From the repository root, execute:
+Run model evaluation:
 
 ```bash
 python scripts/evaluation.py
 ```
 
-The script generates evaluation outputs in the `reports/` directory.
+The scripts generate visualisations and evaluation outputs in the `reports/` directory.
 
-## Limitations
+### Regenerating the PDF report
 
-- The Kepler and TESS classification tasks use different target definitions and class structures.
-- Random stratified train-test splits evaluate performance within each mission; they do not establish cross-mission generalisation.
-- Feature importance reflects model reliance on features and does not establish causal relationships.
-- Catalogue classification is not equivalent to independently discovering or validating new exoplanets.
+The report-generation script uses PyMuPDF in addition to the dependencies in `requirements.txt`. Install it separately if you want to regenerate the report:
+
+```bash
+pip install PyMuPDF
+```
+
+The report-generation script also relies on the original report PDF and generated analysis outputs being available in their expected locations.
+
+## 9. Limitations
+
+- Kepler and TESS use different classification tasks and class structures; their accuracy scores are not directly comparable.
+- Random stratified splits and within-dataset cross-validation do not establish cross-mission generalisation.
+- Feature importance reflects model-specific reliance on input features and does not establish causal relationships.
+- The models reproduce existing catalogue labels and do not independently confirm planetary status.
+- The signal-to-noise ratio ablation result does not, by itself, establish data leakage.
+
+## 10. Future Work
+
+Potential extensions include:
+
+- Harmonising labels across missions.
+- Testing cross-mission transfer and generalisation.
+- Evaluating additional classification algorithms.
+- Examining probability calibration and class imbalance.
+- Comparing predictions with independent vetting evidence.
+
+## 11. Detailed Project Report
+
+The final technical report, including methodology, EDA visualisations, model evaluation, results, limitations, and references, is available at:
+
+`docs/Exoplanet_EDA_Full_Report_FINAL.pdf`
+
+---
+
+**Author:** Prakriti Jha
+
+**Project Type:** Independent Data Science Project
